@@ -1,8 +1,8 @@
 {
-  "versionCode": 9,
-  "versionName": "3.6",
-  "apkUrl": "https://aka.doubaocdn.com/s/gMTbwESpzu",
-  "size": 238401,
-  "sha256": "b4bb7413fac62f397a32fabd6941b4bcfd2616ea60b62e893713cc046cd9dd4f",
-  "notes": "· 新增「检查更新」：菜单和关于页均可触发，经 GitHub 读取本清单比对版本\n· 发现新版本时展示版本号、安装包大小与更新内容，一键下载\n· 下载走系统下载器，完成后自动拉起安装；未授权「安装未知应用」时跳转系统设置\n· 仅检查更新时联网，图片处理仍在本地完成"
+  "versionCode": 10,
+  "versionName": "3.7",
+  "apkUrl": "https://aka.doubaocdn.com/s/DLEnVBSEcm",
+  "size": 242497,
+  "sha256": "a556f3a35a3e020da67c85a307dabdf8e8b34c88d4b83e5ad9b1058b0bfc152a",
+  "notes": "· 所有取色处新增 RGB 数值调色：R/G/B 三根 0–255 滑杆，实时预览、显示 #RRGGBB\n· 色板行末尾新增 RGB 按钮，画笔 / 文字 / 形状 / 画布背景 / 渐变 / 图层样式颜色均可精调\n· 取消可回退到调色前的颜色，半透明颜色会保留原 alpha"
 }
