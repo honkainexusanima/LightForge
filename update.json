@@ -1,8 +1,8 @@
 {
-  "versionCode": 10,
-  "versionName": "3.7",
-  "apkUrl": "https://aka.doubaocdn.com/s/DLEnVBSEcm",
+  "versionCode": 11,
+  "versionName": "3.8",
+  "apkUrl": "https://aka.doubaocdn.com/s/gXdVfFNSNB",
   "size": 242497,
-  "sha256": "a556f3a35a3e020da67c85a307dabdf8e8b34c88d4b83e5ad9b1058b0bfc152a",
-  "notes": "· 所有取色处新增 RGB 数值调色：R/G/B 三根 0–255 滑杆，实时预览、显示 #RRGGBB\n· 色板行末尾新增 RGB 按钮，画笔 / 文字 / 形状 / 画布背景 / 渐变 / 图层样式颜色均可精调\n· 取消可回退到调色前的颜色，半透明颜色会保留原 alpha"
+  "sha256": "5c3940773ace7f8bf634abe82ac184595ce0f27c2c9cae685c1a0bf58183af29",
+  "notes": "· 修复 240×320 手表上图片缩成一个点：顶栏与工具栏高度按屏高封顶，图标适应栏高，不再占去大半屏幕\n· 画布适应窗口的边距改为按屏幕比例取，小屏不再被 28dp 边距吃掉一大块\n· 修复调过颜色后图层变小：预览位图按原图尺寸建矩阵缩放，不再把 1400px 预览当成原尺寸\n· 菜单新增「适应窗口」；小屏打开图片后不再自动弹出调整面板"
 }
