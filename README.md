@@ -1,6 +1,6 @@
 # 光影工坊 LightForge
 
-安卓图层化照片编辑器，功能对标 Photoshop 的核心工作流。纯 Java 手写，无 Gradle、无 AndroidX、无任何第三方库，单 Activity 全代码构建 UI，安装包约 230 KB。
+安卓图层化照片编辑器，功能对标 Photoshop 的核心工作流。纯 Java 手写，无 Gradle、无 AndroidX、无任何第三方库，单 Activity 全代码构建 UI，安装包约 235 KB。
 
 支持手机与安卓手表（屏幕最小边 <320dp 自动进入紧凑布局）。所有图片处理均在设备本地完成，不上传任何图片。
 
@@ -8,7 +8,7 @@
 
 | 版本 | 安装包 | 体积 | SHA256 |
 | --- | --- | --- | --- |
-| 3.6 | [下载](https://aka.doubaocdn.com/s/gMTbwESpzu) | 238,401 B | `b4bb7413fac62f397a32fabd6941b4bcfd2616ea60b62e893713cc046cd9dd4f` |
+| 3.7 | [下载](https://aka.doubaocdn.com/s/DLEnVBSEcm) | 242,497 B | `a556f3a35a3e020da67c85a307dabdf8e8b34c88d4b83e5ad9b1058b0bfc152a` |
 
 源码包（解压后 `bash build.sh` 直接重建）：https://aka.doubaocdn.com/s/hdhGlHnEUs
 
@@ -22,6 +22,7 @@
 - **预设**：44 组，可调强度
 - **画笔**：8 种（软硬笔 / 方头笔、橡皮、马赛克、局部模糊、仿制图章、减淡、加深、红眼修复、锐化），可调大小、透明度、硬度
 - **文字与图形**：文字（字体、颜色、底板）、12 种矢量形状、表情贴纸
+- **颜色**：所有取色处均可按 R / G / B 数值精调（0–255 滑杆 + #RRGGBB 实时预览 + 22 色快捷色板）
 - **变换与裁剪**：裁剪、旋转、翻转、自由变换、非等比拉伸、元素大小（精确宽高 / 等比锁 / 居中 / 适配画布）
 - **画布**：自定义分辨率 16–8000 px、背景色、构图网格
 - **导出**：JPG / PNG / WEBP / BMP / TIFF / GIF，可调质量、长边、画框、水印；GIF 可保留动画
@@ -33,7 +34,7 @@
 
 ## 检查更新
 
-菜单与「关于」页均可触发：读取本仓 `update.json`（GitHub Contents API，失败回退 raw 直链），比对 `versionCode`，有新版本时展示版本号、安装包大小与更新内容，经系统下载器下载后拉起安装；未授权「安装未知应用」时自动跳转系统设置。全部图片处理仍不联网。
+菜单与「关于」页均可触发：读取本仓 `update.json`（GitHub Contents API，失败回退 raw 直链），比对 `versionCode`，有新版本时展示版本号、安装包大小与更新内容，经系统下载器下载后拉起安装；未授权「安装未知应用」时自动跳转系统设置。图片处理不联网。
 
 ## 构建
 
@@ -50,7 +51,7 @@ bash build.sh
 ```
 app/src/main/AndroidManifest.xml     清单，声明 INTERNET / REQUEST_INSTALL_PACKAGES
 app/src/main/java/com/lightforge/photo/
-  MainActivity.java   全部界面、面板、菜单、导出、更新流程（约 3.9k 行）
+  MainActivity.java   全部界面、面板、菜单、导出、更新与 RGB 调色（约 4k 行）
   CanvasView.java     画布绘制与触摸、工具交互
   Doc.java            文档模型、图层栈、历史快照、渲染
   Layer.java          图层、混合模式、蒙版、图层样式、文字 / 形状 / 动图规格
