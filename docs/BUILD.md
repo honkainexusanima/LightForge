@@ -23,6 +23,13 @@ bash build.sh
 4. `d8` 转 dex，`zip` 打入 base.apk
 5. `zipalign` + `apksigner` 签名，输出 `LightForge.apk`
 
+## 发版流程
+
+1. 改 `build.sh` 里的 `--version-code` / `--version-name`，并同步 `MainActivity.showAbout()` 文案（版本号已改为从 PackageManager 读取，无需手改）
+2. 构建并校验：`aapt2 dump badging LightForge.apk`、`apksigner verify LightForge.apk`
+3. 上传 APK 得到直链，回写仓库根目录 `update.json`：`versionCode` / `versionName` / `apkUrl` / `size` / `sha256` / `notes`
+4. 应用内「检查更新」读取该清单，`versionCode` 更大即提示升级
+
 ## 签名
 
 首次构建会自动用 `keytool` 生成 `keystore.jks`（alias `lightforge`）。正式发布请替换为自己的密钥，且不要将 keystore 提交到仓库。

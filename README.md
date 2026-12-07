@@ -1,92 +1,73 @@
 # 光影工坊 LightForge
 
-安卓单 Activity 的图层化照片编辑器，纯本地运行：无 Gradle、无 AndroidX、无第三方库、不申请网络权限。
+安卓图层化照片编辑器，功能对标 Photoshop 的核心工作流。纯 Java 手写，无 Gradle、无 AndroidX、无任何第三方库，单 Activity 全代码构建 UI，安装包约 230 KB。
 
-- 当前版本：**3.5**（versionCode 8）
-- 包名：`com.lightforge.photo`，minSdk 24 / targetSdk 34
-- 安装包体积：229 KB
+支持手机与安卓手表（屏幕最小边 <320dp 自动进入紧凑布局）。所有图片处理均在设备本地完成，不上传任何图片。
 
 ## 下载
 
-| 内容 | 大小 | 下载 |
-| --- | --- | --- |
-| APK（v3.5） | 234,305 B | https://aka.doubaocdn.com/s/IbWPah0drc |
-| 源码包（v3.5） | 202,551 B | https://aka.doubaocdn.com/s/hdhGlHnEUs |
+| 版本 | 安装包 | 体积 | SHA256 |
+| --- | --- | --- | --- |
+| 3.6 | [下载](https://aka.doubaocdn.com/s/gMTbwESpzu) | 238,401 B | `b4bb7413fac62f397a32fabd6941b4bcfd2616ea60b62e893713cc046cd9dd4f` |
 
-SHA256 校验：
+源码包（解压后 `bash build.sh` 直接重建）：https://aka.doubaocdn.com/s/hdhGlHnEUs
 
-```
-APK     4008e2545ce8a02a2671d2cfcd3e620c4aa0d3655e945d8af1b8e8cdb2bf3a85
-源码包  9c88499c5d83f8ad88983fe126abf7f42cfba3932938ce0945aab7abf5492d08
-```
+> GitHub 只能存文本，安装包与源码 zip 以直链形式提供；仓库内 `update.json` 为应用内检查更新读取的版本清单，每次发版同步更新。
 
-> GitHub 连接器只能写入文本文件，APK 与源码压缩包暂以直链形式提供；解压源码包后即可用 `bash build.sh` 全量重建。
+## 功能
 
-## 功能概览
+- **图层**：多图层、10 种混合模式、蒙版、图层样式（投影 / 描边 / 外发光）、复制、向下合并、渐变与纯色填充层
+- **调整**：15 项基础调整（亮度、对比、曝光、饱和度、色温、色调、高光、阴影、锐化、模糊等）+ 曲线（RGB 四通道 + 直方图）、色阶、分色 HSL、色彩平衡、分离色调、黑白混合、清晰度、磨皮
+- **特效**：9 组 + 镜像（水平 / 垂直 / 四象限）、去雾、降噪、风格化（素描 / 卡通 / 版画）、局部色彩、自动色调 / 自动白平衡、美白红润、星芒、拉直旋转、形状蒙版
+- **预设**：44 组，可调强度
+- **画笔**：8 种（软硬笔 / 方头笔、橡皮、马赛克、局部模糊、仿制图章、减淡、加深、红眼修复、锐化），可调大小、透明度、硬度
+- **文字与图形**：文字（字体、颜色、底板）、12 种矢量形状、表情贴纸
+- **变换与裁剪**：裁剪、旋转、翻转、自由变换、非等比拉伸、元素大小（精确宽高 / 等比锁 / 居中 / 适配画布）
+- **画布**：自定义分辨率 16–8000 px、背景色、构图网格
+- **导出**：JPG / PNG / WEBP / BMP / TIFF / GIF，可调质量、长边、画框、水印；GIF 可保留动画
+- **其他**：20 步撤销重做与历史面板、检查更新
 
-**图层**
+## 格式支持
 
-- 10 种混合模式、上下移动、复制、向下合并、删除、显隐、不透明度
-- 图层样式：投影、描边、外发光
-- 渐变填充层、纯色填充层、图层蒙版（画笔隐藏/恢复）、形状蒙版（圆/圆角/心形/星形/椭圆）
+输入 12 种：JPG、PNG、WEBP、GIF（动图）、BMP、HEIC、HEIF、AVIF、ICO、TGA、TIFF、PSD、PPM。GIF、BMP、TGA、ICO、TIFF、PSD、PPM 为自研解码器（含 LZW / Deflate / PackBits / RLE 与多帧处置方式）。输出 6 种（详见 [docs/FORMATS.md](docs/FORMATS.md)）。
 
-**调整（Camera Raw 式，非破坏性）**
+## 检查更新
 
-- 曝光、亮度、对比度、高光、阴影、饱和度、自然饱和度、色相、色温、色调、褪色、锐化、模糊、暗角、颗粒
-- 曲线（主/R/G/B 四通道 + 直方图 + 可拖节点）、色阶
-- 分色 HSL（8 色域 × 3）、色彩平衡（阴影/中间调/高光）、分离色调、黑白混合
-- 清晰度、人像磨皮、美白、红润、去雾、降噪、星芒、镜像（水平/垂直/四象限）
-- 风格化：素描、卡通、版画；局部色彩（只保留指定色相）
-- 自动色调、自动白平衡；调整参数复制/粘贴
-
-**特效**：动感模糊（带角度）、径向模糊、移轴、光晕、漏光、色差、色调分离、像素化、反相  
-**滤镜**：44 组预设 + 强度调节  
-**文字**：字号、字距、行距、描边、粗细/斜体/衬线、阴影、底板、对齐、色板  
-**贴纸 / 形状**：18 款表情贴纸、12 种矢量形状  
-**画笔**：软硬笔、方头笔、大小、透明度、硬度、橡皮、取色器，特效笔刷含马赛克、局部模糊、仿制图章、减淡、加深、红眼修复、锐化  
-**变换**：裁剪（比例锁 + 四角拖动）、90° 旋转、翻转、自由变换、元素大小精确设置、拉直旋转  
-**画布**：任意分辨率 16–8000 px、8 种快填比例、背景色（透明/白/黑/色板任意色）、9 宫格锚点改尺寸  
-**其它**：20 步历史记录面板可跳转、长按对比原图、构图网格、导出画框与自定义水印
-
-**格式**
-
-- 可打开：JPG、PNG、WEBP、GIF（多帧动图自动播放）、BMP、HEIC/HEIF、AVIF、ICO、TGA、TIFF、PSD、PPM/PGM
-- 可导出：JPG、PNG、WEBP、BMP、TIFF、GIF（存在动图图层时导出动画 GIF）
+菜单与「关于」页均可触发：读取本仓 `update.json`（GitHub Contents API，失败回退 raw 直链），比对 `versionCode`，有新版本时展示版本号、安装包大小与更新内容，经系统下载器下载后拉起安装；未授权「安装未知应用」时自动跳转系统设置。全部图片处理仍不联网。
 
 ## 构建
 
-需要 JDK 17 与 Android SDK（`platforms;android-34` + `build-tools;34.0.0`）。
-
 ```bash
+export JAVA_HOME=/path/to/jdk17
+export ANDROID_HOME=/path/to/android-sdk
 bash build.sh
 ```
 
-脚本按 aapt2 → javac → d8 → zipalign → apksigner 的顺序手工打包，产物为仓库根目录的 `LightForge.apk`。签名密钥 `keystore.jks` 不入库，缺失时代码会自动生成。
+依赖 JDK 17 + Android SDK platform 34 + build-tools 34.0.0，详细流程见 [docs/BUILD.md](docs/BUILD.md)。
 
-## 目录结构
+## 目录
 
 ```
-app/src/main/AndroidManifest.xml
-app/src/main/res/                    图标与主题
+app/src/main/AndroidManifest.xml     清单，声明 INTERNET / REQUEST_INSTALL_PACKAGES
 app/src/main/java/com/lightforge/photo/
-  MainActivity.java   全部 UI 与面板
-  CanvasView.java     画布绘制/触摸/工具
-  Doc.java            文档、图层栈、历史快照
-  Layer.java          图层、混合模式、样式、文字/形状、蒙版
-  Adjust.java         调整参数与 LUT
-  ImageProc.java      像素处理管线
-  CurveView.java      曲线编辑控件
+  MainActivity.java   全部界面、面板、菜单、导出、更新流程（约 3.9k 行）
+  CanvasView.java     画布绘制与触摸、工具交互
+  Doc.java            文档模型、图层栈、历史快照、渲染
+  Layer.java          图层、混合模式、蒙版、图层样式、文字 / 形状 / 动图规格
+  Adjust.java         非破坏性调整参数与 LUT / 颜色矩阵
+  ImageProc.java      像素管线（模糊、镜像、去雾、降噪、风格化、星芒）
   Presets.java        44 组预设
-  IconView.java       矢量图标绘制
-  Ui.java             主题与控件工厂
-  MiniSlider.java     滑杆控件
-  Exporter.java       导出到相册/分享
-  ImageCodec.java     12 种格式解码与 BMP/TIFF 编码
+  ImageCodec.java     12 种格式解码、BMP / TIFF 写入（含 HEIC / AVIF 隔离分支）
   GifCodec.java       GIF 多帧解码与动画编码
-build.sh
+  UpdateChecker.java  读取 update.json 比对版本
+  Exporter.java       保存、分享、GIF 导出
+  Ui.java / MiniSlider.java / IconView.java / CurveView.java  绘制与控件
+app/src/main/res/     图标与主题
+build.sh              资源编译 → aapt2 link → javac → d8 → zipalign → apksigner
+docs/                 BUILD.md / FORMATS.md / CHANGELOG.md
+update.json           版本清单（应用内检查更新读取）
 ```
 
 ## 说明
 
-- 所有处理都在设备本地完成，不上传任何图片
-- 未做真机 / 模拟器测试，只做构建期校验（`aapt2 dump badging`、`apksigner verify`）
+第三方个人作品，与任何商业软件无关联。分发前请自行评估在目标设备上的兼容性，手表设备建议先确认系统为 Android 8.0 以上（minSdk 24）。

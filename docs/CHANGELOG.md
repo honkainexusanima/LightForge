@@ -1,5 +1,13 @@
 # 更新记录
 
+## 3.6
+
+- 新增「检查更新」：菜单与「关于」页均可触发
+- 经 GitHub 读取 `update.json`（Contents API，失败回退 raw），比对 `versionCode`
+- 新版本对话框展示版本号、安装包大小与更新内容
+- 下载走系统 DownloadManager，完成后自动拉起安装；未授权「安装未知应用」时跳转系统设置
+- 新增 INTERNET 与 REQUEST_INSTALL_PACKAGES 权限；图片处理仍全部本地完成
+
 ## 3.5
 
 - 格式：新增自研解码器，支持 12 种输入（含 GIF 动图、PSD、TIFF、TGA、ICO、PPM）
