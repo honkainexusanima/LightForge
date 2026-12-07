@@ -1,0 +1,8 @@
+{
+  "versionCode": 9,
+  "versionName": "3.6",
+  "apkUrl": "https://aka.doubaocdn.com/s/gMTbwESpzu",
+  "size": 238401,
+  "sha256": "b4bb7413fac62f397a32fabd6941b4bcfd2616ea60b62e893713cc046cd9dd4f",
+  "notes": "· 新增「检查更新」：菜单和关于页均可触发，经 GitHub 读取本清单比对版本\n· 发现新版本时展示版本号、安装包大小与更新内容，一键下载\n· 下载走系统下载器，完成后自动拉起安装；未授权「安装未知应用」时跳转系统设置\n· 仅检查更新时联网，图片处理仍在本地完成"
+}
