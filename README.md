@@ -1,15 +1,17 @@
 # 光影工坊 LightForge
 
-安卓图层化照片编辑器，功能对标 Photoshop 的核心工作流。纯 Java 手写，无 Gradle、无 AndroidX、无任何第三方库，单 Activity 全代码构建 UI，安装包约 249 KB。
+安卓图层化照片编辑器，功能对标 Photoshop 的核心工作流。纯 Java 手写，无 Gradle、无 AndroidX、无任何第三方库，单 Activity 全代码构建 UI。
 
 支持手机与安卓手表（240×320 小屏专项适配），界面边距可调。所有图片处理均在设备本地完成，不上传任何图片。
+
+**安装包 133 KB**（R8 压缩 + WebP 图标，功能未做任何删除）。
 
 ## 下载
 
 | 版本 | 安装包 | 体积 | SHA256 |
 | --- | --- | --- | --- |
+| 3.13 | [下载](https://aka.doubaocdn.com/s/Cv5WpV3t9U) | 136,006 B | `84cc11f138d9f3cf7e7e3456377db12ceb52cef0d687e00552ed94b75de49339` |
 | 3.12 | [下载](https://aka.doubaocdn.com/s/D0DRtRPIRg) | 254,785 B | `70b76203f1e72c654520c0af429aff03b67d78d0cec0e77394e7877956538d77` |
-| 3.11 | [下载](https://aka.doubaocdn.com/s/ouba486imY) | 250,689 B | `2275d4f2cc8c568217f91703e5e23d882b67ac21769194af8be1cfacb0e58b4e` |
 
 源码包（解压后 `bash build.sh` 直接重建）：https://aka.doubaocdn.com/s/hdhGlHnEUs
 
@@ -31,12 +33,20 @@
 - **导出**：JPG / PNG / WEBP / BMP / TIFF / GIF，可调质量、长边、画框、水印；GIF 可保留动画
 - **其他**：20 步撤销重做与历史面板、检查更新
 
+## 体积优化（3.13）
+
+- 安装包 254,785 B → 136,006 B（−46.6%），功能零删减
+- `javac -g:none` 去掉调试信息；`d8` dex 以 `zip -9` 重新压缩
+- 用 SDK 自带 `r8.jar` 做 shrink + obfuscate（`proguard.txt`）：未引用代码剔除、内部类合并、类名重命名为短名，`-repackageclasses` 合并包名；唯一入口 `MainActivity` 以 `-keep` 保留
+- 启动图标由 5 档 PNG（114 KB）改 5 档 WebP（15 KB）
+- 回退开关：`NO_SHRINK=1 bash build.sh` 跳过 R8，改用 d8 不压缩构建
+
 ## 新特效说明
 
 - **浮雕**：左上与右下亮度差做灰色浮雕，强度控制与原图的混合比例
-- **油画**：邻域亮度分 6 级，取像素最多的那一级平均色，半径随强度加宽，实现在 `ImageProc.oilPass`
+- **油画**：邻域亮度分 6 级，取像素最多的那一级平均色，半径随强度加宽
 - **二值化**：亮度 50% 为界，亮白暗黑，强度做混合
-- **渐变映射**：暗部 / 亮部各取一色按亮度插值，强度滑杆 0 时不生效
+- **渐变映射**：暗部 / 亮部各取一色按亮度插值，强度 0 时不生效
 
 ## 界面边距用法
 
@@ -70,10 +80,11 @@
 ```bash
 export JAVA_HOME=/path/to/jdk17
 export ANDROID_HOME=/path/to/android-sdk
-bash build.sh
+bash build.sh            # R8 压缩构建
+NO_SHRINK=1 bash build.sh  # 不压缩，便于排查
 ```
 
-依赖 JDK 17 + Android SDK platform 34 + build-tools 34.0.0，详细流程见 [docs/BUILD.md](docs/BUILD.md)。
+依赖 JDK 17 + Android SDK platform 34 + build-tools 34.0.0 + cmdline-tools 里的 r8.jar，详细流程见 [docs/BUILD.md](docs/BUILD.md)。
 
 ## 目录
 
@@ -92,8 +103,10 @@ app/src/main/java/com/lightforge/photo/
   UpdateChecker.java  读取 update.json 比对版本
   Exporter.java       保存、分享、GIF 导出
   Ui.java / MiniSlider.java / IconView.java / CurveView.java  绘制与控件，Ui.MARGIN 为边距系数
-app/src/main/res/     图标与主题
-build.sh              资源编译 → aapt2 link → javac → d8 → zipalign → apksigner
+app/src/main/res/     图标（WebP）与主题
+build.sh              资源编译 → aapt2 link → javac → R8 → 打包 → zipalign → apksigner
+proguard.txt          R8 压缩 / 混淆规则
+build.sh               支持 NO_SHRINK=1 回退
 docs/                 BUILD.md / FORMATS.md / CHANGELOG.md
 update.json           版本清单（应用内检查更新读取）
 ```
