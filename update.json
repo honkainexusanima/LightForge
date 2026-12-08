@@ -1,8 +1,8 @@
 {
-  "versionCode": 12,
-  "versionName": "3.9",
-  "apkUrl": "https://aka.doubaocdn.com/s/U9niibuoTU",
-  "size": 242497,
-  "sha256": "6ef25b58786f5a521e44c30e6413ad9fb345083fb72bf0f930c63b40e5be9a79",
-  "notes": "· 轻点图片即收起底部操作栏与面板，再点一下展开，方便整张图查看\n· 修正工具栏高度被二次换算的 bug（3.8 里工具栏占位偏高）\n· 收起 / 展开时画布自动重新适应窗口"
+  "versionCode": 13,
+  "versionName": "3.10",
+  "apkUrl": "https://aka.doubaocdn.com/s/vUNqj7Hh3A",
+  "size": 246593,
+  "sha256": "3925ba08e0eb88d36055222f821866ff562586345e2e37c5dc2be03050ef1f3b",
+  "notes": "· 文字图层支持富文本：同一段文字内可按字符区间单独设置加粗/斜体/衬线/下划线、颜色、字号倍率\n· 文字面板新增「富文本」入口，区间对话框含起止输入、样式芯片、RGB 取色、字号滑杆\n· 应用 / 清除区间样式、清空全部，均入撤销历史；改短文字时越界区间自动裁剪\n· 排版按区间逐段测宽，居中 / 右对齐仍然准确"
 }
