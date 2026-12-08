@@ -1,8 +1,8 @@
 {
-  "versionCode": 11,
-  "versionName": "3.8",
-  "apkUrl": "https://aka.doubaocdn.com/s/gXdVfFNSNB",
+  "versionCode": 12,
+  "versionName": "3.9",
+  "apkUrl": "https://aka.doubaocdn.com/s/U9niibuoTU",
   "size": 242497,
-  "sha256": "5c3940773ace7f8bf634abe82ac184595ce0f27c2c9cae685c1a0bf58183af29",
-  "notes": "· 修复 240×320 手表上图片缩成一个点：顶栏与工具栏高度按屏高封顶，图标适应栏高，不再占去大半屏幕\n· 画布适应窗口的边距改为按屏幕比例取，小屏不再被 28dp 边距吃掉一大块\n· 修复调过颜色后图层变小：预览位图按原图尺寸建矩阵缩放，不再把 1400px 预览当成原尺寸\n· 菜单新增「适应窗口」；小屏打开图片后不再自动弹出调整面板"
+  "sha256": "6ef25b58786f5a521e44c30e6413ad9fb345083fb72bf0f930c63b40e5be9a79",
+  "notes": "· 轻点图片即收起底部操作栏与面板，再点一下展开，方便整张图查看\n· 修正工具栏高度被二次换算的 bug（3.8 里工具栏占位偏高）\n· 收起 / 展开时画布自动重新适应窗口"
 }
