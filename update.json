@@ -1,8 +1,8 @@
 {
-  "versionCode": 16,
-  "versionName": "3.13",
-  "apkUrl": "https://aka.doubaocdn.com/s/Cv5WpV3t9U",
-  "size": 136006,
-  "sha256": "84cc11f138d9f3cf7e7e3456377db12ceb52cef0d687e00552ed94b75de49339",
-  "notes": "· 安装包从 249 KB 降到 133 KB（-47%），功能一项未减\n· 引入 R8 压缩与混淆：去除未引用代码，内部类合并、类名重命名（入口 MainActivity 保留）\n· javac 去掉调试信息，dex 使用最高压缩等级\n· 启动图标改 WebP（五档密度共 15 KB，原 114 KB），画质无损感知\n· 构建脚本保留 NO_SHRINK=1 开关，出问题可一键回退到 d8 不压缩"
+  "versionCode": 17,
+  "versionName": "3.14",
+  "apkUrl": "https://aka.doubaocdn.com/s/Ij2q6v23FU",
+  "size": 140102,
+  "sha256": "abd18d32cdca266e1d3fccf5fbdfc076eb5d13a2588a2d0514c6d5501706f800",
+  "notes": "· 新增选区工具（第 13 个）：矩形 / 椭圆拖选，虚线框 + 外区压暗，羽化 0–60 px\n· 选区操作：全选 / 反选 / 取消，填充（取当前色）、清除内容、裁剪画布到选区、复制为新层\n· 图层增强：锁定开关（锁住的图层禁止画笔 / 裁剪 / 选区操作）、对齐到画布六向、新建空白图层、合并所有图层\n· 图层面板快捷栏扩到 8 项，头部加入对齐入口，行内加锁图标"
 }
