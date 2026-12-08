@@ -1,13 +1,14 @@
 # 光影工坊 LightForge
 
-安卓图层化照片编辑器，功能对标 Photoshop 的核心工作流。纯 Java 手写，无 Gradle、无 AndroidX、无任何第三方库，单 Activity 全代码构建 UI，安装包约 240 KB。
+安卓图层化照片编辑器，功能对标 Photoshop 的核心工作流。纯 Java 手写，无 Gradle、无 AndroidX、无任何第三方库，单 Activity 全代码构建 UI，安装包约 245 KB。
 
-支持手机与安卓手表（240×320 小屏专项适配）。所有图片处理均在设备本地完成，不上传任何图片。
+支持手机与安卓手表（240×320 小屏专项适配），界面边距可调。所有图片处理均在设备本地完成，不上传任何图片。
 
 ## 下载
 
 | 版本 | 安装包 | 体积 | SHA256 |
 | --- | --- | --- | --- |
+| 3.11 | [下载](https://aka.doubaocdn.com/s/ouba486imY) | 250,689 B | `2275d4f2cc8c568217f91703e5e23d882b67ac21769194af8be1cfacb0e58b4e` |
 | 3.10 | [下载](https://aka.doubaocdn.com/s/vUNqj7Hh3A) | 246,593 B | `3925ba08e0eb88d36055222f821866ff562586345e2e37c5dc2be03050ef1f3b` |
 
 源码包（解压后 `bash build.sh` 直接重建）：https://aka.doubaocdn.com/s/hdhGlHnEUs
@@ -20,14 +21,19 @@
 - **调整**：15 项基础调整（亮度、对比、曝光、饱和度、色温、色调、高光、阴影、锐化、模糊等）+ 曲线（RGB 四通道 + 直方图）、色阶、分色 HSL、色彩平衡、分离色调、黑白混合、清晰度、磨皮
 - **特效**：9 组 + 镜像（水平 / 垂直 / 四象限）、去雾、降噪、风格化（素描 / 卡通 / 版画）、局部色彩、自动色调 / 自动白平衡、美白红润、星芒、拉直旋转、形状蒙版
 - **预设**：44 组，可调强度
-- **画笔**：8 种（软硬笔 / 方头笔、橡皮、马赛克、局部模糊、仿制图章、减淡、加深、红眼修复、锐化），可调大小、透明度、硬度
+- **画笔**：软硬笔 / 方头笔、橡皮、马赛克、局部模糊、仿制图章、减淡、加深、红眼修复、锐化，可调大小、透明度、硬度
 - **文字**：整体样式（字体、描边、底板、对齐、字距行距）+ **富文本**：同一段文字按字符区间单独设加粗 / 斜体 / 衬线 / 下划线、颜色、字号倍率
 - **图形**：12 种矢量形状、表情贴纸
-- **颜色**：所有取色处均可按 R / G / B 数值精调（0–255 滑杆 + #RRGGBB 实时预览 + 22 色快捷色板）
+- **颜色**：所有取色处均可按 R / G / B 数值精调（0–255 滑杆 + `#RRGGBB` 实时预览 + 22 色快捷色板）
 - **变换与裁剪**：裁剪、旋转、翻转、自由变换、非等比拉伸、元素大小（精确宽高 / 等比锁 / 居中 / 适配画布）
 - **画布**：自定义分辨率 16–8000 px、背景色、构图网格、适应窗口、轻点图片收起 / 展开操作栏
+- **界面边距**：50%–250% 可调，只改留白不改控件尺寸，紧凑 / 标准 / 宽松 / 极宽一键预设，记忆在本地
 - **导出**：JPG / PNG / WEBP / BMP / TIFF / GIF，可调质量、长边、画框、水印；GIF 可保留动画
 - **其他**：20 步撤销重做与历史面板、检查更新
+
+## 界面边距用法
+
+菜单 →「界面边距」：拖滑杆或点预设，实时显示百分比与画布留边 dp；点「应用」后整套界面按新边距重建，文档、图层、撤销历史都保留；「恢复默认」回到 100%。常量入口为 `Ui.MARGIN`，布局内的边距调用统一走 `MainActivity.mp()`，画布留边在 `CanvasView.fitView()` 里读同一个系数。
 
 ## 富文本用法
 
@@ -36,7 +42,7 @@
 ## 小屏适配
 
 - 顶栏高度封顶屏高 15%，工具栏 20%，图标与字号随栏高缩放
-- 画布适应边距取 `min(28dp, 屏幕短边 5%)`，240×320 下图片可占满宽度
+- 画布适应边距取 `min(28dp × 边距系数, 短边 × min(18%, 5% × 边距系数))`，240×320 下图片可占满宽度
 - 轻点图片收起底部操作栏与面板，再点一下恢复，画布自动重新适应
 - 面板改为浮层，高度上限屏高 44%，内部可滚动；对话框统一包 ScrollView
 
@@ -63,7 +69,7 @@ bash build.sh
 ```
 app/src/main/AndroidManifest.xml     清单，声明 INTERNET / REQUEST_INSTALL_PACKAGES
 app/src/main/java/com/lightforge/photo/
-  MainActivity.java   全部界面、面板、菜单、导出、更新、RGB 调色、富文本编辑
+  MainActivity.java   全部界面、面板、菜单、导出、更新、RGB 调色、富文本、界面边距
   CanvasView.java     画布绘制与触摸、工具交互、适应窗口、轻点收起操作栏
   Doc.java            文档模型、图层栈、历史快照、渲染
   Layer.java          图层、混合模式、蒙版、图层样式、文字 / 富文本区间 / 形状 / 动图规格
@@ -74,7 +80,7 @@ app/src/main/java/com/lightforge/photo/
   GifCodec.java       GIF 多帧解码与动画编码
   UpdateChecker.java  读取 update.json 比对版本
   Exporter.java       保存、分享、GIF 导出
-  Ui.java / MiniSlider.java / IconView.java / CurveView.java  绘制与控件
+  Ui.java / MiniSlider.java / IconView.java / CurveView.java  绘制与控件，Ui.MARGIN 为边距系数
 app/src/main/res/     图标与主题
 build.sh              资源编译 → aapt2 link → javac → d8 → zipalign → apksigner
 docs/                 BUILD.md / FORMATS.md / CHANGELOG.md
