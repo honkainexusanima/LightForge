@@ -1,8 +1,8 @@
 {
-  "versionCode": 15,
-  "versionName": "3.12",
-  "apkUrl": "https://aka.doubaocdn.com/s/D0DRtRPIRg",
-  "size": 254785,
-  "sha256": "70b76203f1e72c654520c0af429aff03b67d78d0cec0e77394e7877956538d77",
-  "notes": "· 特效新增浮雕、油画、二值化、双色渐变映射（可选暗部 / 亮部映射色）\n· 图层属性对话框：混合模式与不透明度滑杆合并，附 0 / 25 / 50 / 75 / 100% 快捷档\n· 新增「图像尺寸」：整幅按比例重采样，图层位图、蒙版、坐标、文字与形状尺寸同步缩放\n· 重采样改宽度自动换算高度，提供 25%～200% 预设，上限 6000 px\n· 所有新参数均入撤销历史与预览缓存 key，可随时重置与撤销"
+  "versionCode": 16,
+  "versionName": "3.13",
+  "apkUrl": "https://aka.doubaocdn.com/s/Cv5WpV3t9U",
+  "size": 136006,
+  "sha256": "84cc11f138d9f3cf7e7e3456377db12ceb52cef0d687e00552ed94b75de49339",
+  "notes": "· 安装包从 249 KB 降到 133 KB（-47%），功能一项未减\n· 引入 R8 压缩与混淆：去除未引用代码，内部类合并、类名重命名（入口 MainActivity 保留）\n· javac 去掉调试信息，dex 使用最高压缩等级\n· 启动图标改 WebP（五档密度共 15 KB，原 114 KB），画质无损感知\n· 构建脚本保留 NO_SHRINK=1 开关，出问题可一键回退到 d8 不压缩"
 }
