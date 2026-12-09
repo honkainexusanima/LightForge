@@ -4,15 +4,15 @@
 
 支持手机与安卓手表（240×320 小屏专项适配），界面边距可调。所有图片处理均在设备本地完成，不上传任何图片。
 
-**安装包 157 KB**（R8 压缩 + WebP 图标，功能未做任何删除）。
+**安装包 132 KB**（R8 + zopfli + WebP 单档图标，功能未做任何删除）。
 
 ## 下载
 
 | 版本 | 安装包 | 体积 | SHA256 |
 | --- | --- | --- | --- |
+| 3.24 | [下载](https://aka.doubaocdn.com/s/DuXkj80XjK) | 135,456 B | `1f20e15659f399c3c07de2993829c833affaf76954d6fe2974976771f268bfb3` |
 | 3.23 | [下载](https://aka.doubaocdn.com/s/CGmxSVpvHs) | 160,582 B | `3f86fa39a3071135c97f4a2bb7cb9755e39430ca1777e27512d7fd3d541c05a8` |
 | 3.22 | [下载](https://aka.doubaocdn.com/s/1WbeYWWtZu) | 156,486 B | `a650ecea08f175d41e1b2b0a30d210ebd19109053d9bb6c20b237031bd3e1a95` |
-| 3.21 | [下载](https://aka.doubaocdn.com/s/Te5x9DgNZd) | 156,486 B | `1b6d3cd67c2b4bdfa80ca3f7fa5a60fe479ca921aa76bff2f3740611d6208057` |
 
 源包直链：https://aka.doubaocdn.com/s/hdhGlHnEUs
 
@@ -58,7 +58,14 @@
 
 ## 体积优化
 
-`javac -g:none` + R8 shrink / obfuscate（`proguard.txt`，`-repackageclasses`）+ dex 最高压缩 + 图标签 WebP；`NO_SHRINK=1 bash build.sh` 可回退到不压缩构建。
+四步叠加，从 3.23 的 160,582 B 降到 135,456 B（−15.6%），功能与类 / 方法数完全不变：
+
+1. `javac -g:none` + R8 `--release` shrink / obfuscate（`proguard.txt`，`-repackageclasses`），保留 `-keep class MainActivity { *; }`：试过收紧到只 keep 构造器，R8 会连带删掉 688 个方法（画笔面板一起消失），因此保留全量以防误删。
+2. `classes.dex` 用 zopfli 重新压缩：`recomp.py` 自写 zip 布局并写原生 deflate 流，131,691 B → 124,386 B。
+3. 签名只保留 v2 / v3（`--v1-signing-enabled false`），去掉 JAR 签名的 `MANIFEST.MF` / `SF` / `RSA` 约 2 KB；minSdk 24 起系统支持 v2。
+4. 启动图标只留一份 192 px WebP（`mipmap-xxxhdpi`），其余密度由系统缩放，省掉 4 个副本约 11 KB。
+
+`NO_SHRINK=1 bash build.sh` 可回退到不压缩构建。
 
 ## 界面边距与图像尺寸
 
@@ -78,7 +85,7 @@
 ```bash
 export JAVA_HOME=/path/to/jdk17
 export ANDROID_HOME=/path/to/android-sdk
-bash build.sh                 # R8 压缩构建
+bash build.sh                 # R8 + zopfli 压缩构建
 NO_SHRINK=1 bash build.sh     # 不压缩，便于排查
 ```
 
@@ -97,8 +104,8 @@ app/src/main/java/com/lightforge/photo/
   ImageProc.java      像素管线（模糊、镜像、去雾、降噪、风格化、星芒、浮雕、油画、二值化、渐变映射、渐变 ND、镜头光晕、HDR、LUT）
   Presets.java / ImageCodec.java / GifCodec.java / UpdateChecker.java / Exporter.java
   Ui.java / MiniSlider.java / IconView.java / CurveView.java
-app/src/main/res/     图标（WebP）与主题
-build.sh / proguard.txt / docs / update.json
+app/src/main/res/     图标（单档 192 px WebP）与主题
+build.sh / recomp.py / proguard.txt / docs / update.json
 ```
 
 ## 说明
