@@ -1,8 +1,8 @@
 {
-  "versionCode": 32,
-  "versionName": "3.29",
-  "apkUrl": "https://aka.doubaocdn.com/s/VNH3hTIQPJ",
-  "size": 143648,
-  "sha256": "6353431f6652a5ed21bfe824431a9cac89966ae746900b5421c64d6c65ed28bf",
-  "notes": "· 导出面板新增实时缩略图预览（已套用背景色），导出前直接看效果\n· 添加形状新增「旋转角度」与「缩放」滑杆，一次成型不用再加完再调\n· 构图辅助线新增「对角线」模式，与三分 / 黄金 / 中心十字 / 自定义线数共存\n· 菜单新增「画布背景色」，随时用 RGB 调色器换画布底色（可撤销）\n· 体积 143,648 B"
+  "versionCode": 33,
+  "versionName": "3.29.1",
+  "apkUrl": "https://aka.doubaocdn.com/s/sByFnnHNpM",
+  "size": 139552,
+  "sha256": "1d85366a49e760cf0efb9150eb3f58ecffe7c832b550e6cc1753600b728f5c25",
+  "notes": "· 体积压缩：143,648 B → 139,552 B（−4,096 B，−2.9%），功能零删减\n· 关闭 v3 签名块，只留 v2（minSdk 24 兼容），节省签名附录\n· 启动图标由 192 px 降到 144 px WebP（质量 72），省约 1.7 KB\n· dex 仍走 zopfli 重压缩：270,292 B → 130,271 B"
 }
