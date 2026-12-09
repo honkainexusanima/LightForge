@@ -1,8 +1,8 @@
 {
-  "versionCode": 27,
-  "versionName": "3.24",
-  "apkUrl": "https://aka.doubaocdn.com/s/DuXkj80XjK",
-  "size": 135456,
-  "sha256": "1f20e15659f399c3c07de2993829c833affaf76954d6fe2974976771f268bfb3",
-  "notes": "· 体积压缩：160,582 B → 135,456 B（−15.6%），功能零删除，类与方法数完全一致（1064 类 / 1543 方法）\n· classes.dex 改用 zopfli 重压缩：131,691 B → 124,386 B，压缩率 52%\n· 签名去掉 v1（JAR）签名，仅保留 v2/v3，省下 MANIFEST.MF / SF / RSA 约 2 KB；minSdk 24 完全兼容\n· 启动图标合并为单档 192 px WebP（q80），退出 4 个密度副本，省 11 KB\n· 保留 NO_SHRINK=1 回退构建，保留 -keep 全量规则以免误删功能"
+  "versionCode": 28,
+  "versionName": "3.25",
+  "apkUrl": "https://aka.doubaocdn.com/s/JKyEDgVngg",
+  "size": 139552,
+  "sha256": "153b5592cb2569c12856c385848fc200e4d5c43b3ce0e53c194b60d80676ae96",
+  "notes": "· 选区新增布尔运算：加选 / 减选 / 交集，按 Path.op 精确合并（不丢孔洞），四种形状可任意组合\n· 图层属性新增「锁定透明像素」：画笔只作用于已有像素，透明区保持透明，上色不再溢出边缘\n· 新建画布新增设备尺寸模板：手表 240×320、手机壁纸、竖屏 4:5、方形 1080、A4 打印、2K 桌面\n· 体积 139,552 B（比 3.24 增 4 KB，均为新增代码）"
 }
